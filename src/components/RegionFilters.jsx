@@ -1,3 +1,5 @@
+import { motion } from "framer-motion"
+
 export default function RegionFilters({
   provinces,
   regencies,
@@ -9,17 +11,26 @@ export default function RegionFilters({
   onReset
 }) {
   return (
-    <aside className="w-80 bg-white p-6 border-r">
-      <h2 className="text-xl font-semibold mb-6">Filter Wilayah</h2>
+    <motion.aside
+      initial={{ x: -80, opacity: 0 }}
+      animate={{ x: 0, opacity: 1 }}
+      transition={{ duration: 0.6 }}
+      className="w-[380px] bg-white border-r border-slate-200 px-10 py-14 flex flex-col gap-10 shadow-sm"
+    >
+      <h2 className="text-3xl font-bold tracking-tight">
+        Filter Wilayah
+      </h2>
 
-      <div className="space-y-5">
-        <div>
-          <label className="block mb-2 text-sm font-medium">Provinsi</label>
+      <div className="space-y-8">
+        <div className="flex flex-col gap-3">
+          <label className="text-xs uppercase tracking-widest text-slate-500">
+            Provinsi
+          </label>
           <select
             name="province"
             value={provinceId || ""}
             onChange={e => onChange("province", e.target.value)}
-            className="w-full border rounded-lg p-2"
+            className="h-12 px-4 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-all"
           >
             <option value="">Pilih Provinsi</option>
             {provinces.map(p => (
@@ -28,14 +39,16 @@ export default function RegionFilters({
           </select>
         </div>
 
-        <div>
-          <label className="block mb-2 text-sm font-medium">Kota/Kabupaten</label>
+        <div className="flex flex-col gap-3">
+          <label className="text-xs uppercase tracking-widest text-slate-500">
+            Kota / Kabupaten
+          </label>
           <select
             name="regency"
             value={regencyId || ""}
             onChange={e => onChange("regency", e.target.value)}
-            className="w-full border rounded-lg p-2"
             disabled={!provinceId}
+            className="h-12 px-4 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none disabled:opacity-40 transition-all"
           >
             <option value="">Pilih Kota/Kabupaten</option>
             {regencies.map(r => (
@@ -44,14 +57,16 @@ export default function RegionFilters({
           </select>
         </div>
 
-        <div>
-          <label className="block mb-2 text-sm font-medium">Kecamatan</label>
+        <div className="flex flex-col gap-3">
+          <label className="text-xs uppercase tracking-widest text-slate-500">
+            Kecamatan
+          </label>
           <select
             name="district"
             value={districtId || ""}
             onChange={e => onChange("district", e.target.value)}
-            className="w-full border rounded-lg p-2"
             disabled={!regencyId}
+            className="h-12 px-4 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none disabled:opacity-40 transition-all"
           >
             <option value="">Pilih Kecamatan</option>
             {districts.map(d => (
@@ -62,11 +77,11 @@ export default function RegionFilters({
 
         <button
           onClick={onReset}
-          className="w-full mt-4 border rounded-lg p-2 hover:bg-gray-100"
+          className="h-12 rounded-xl bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition-all shadow-md"
         >
           Reset
         </button>
       </div>
-    </aside>
+    </motion.aside>
   )
 }
